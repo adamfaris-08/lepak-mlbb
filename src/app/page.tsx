@@ -18,7 +18,7 @@ const NAV_ITEMS: NavItem[] = [
   { id: "patches", label: "Patch Notes" },
   { id: "tournaments", label: "Tournament Center" },
   { id: "m8-wildcard", label: "M8 Wild Card" },
-  { id: "meta-compare", label: "Turnamen vs Ranked" },
+  { id: "meta-compare", label: "Kejohanan vs Ranked" },
   { id: "history", label: "Meta History" },
   { id: "community", label: "Community" },
 ];
@@ -27,7 +27,7 @@ const DEMO_HIGHLIGHTS = [
   {
     title: "Top Win Rate (DEMO DATA)",
     value: "58.4%",
-    subtitle: "Contoh metrik Ranked • Belum tersambung data live",
+    subtitle: "Contoh metrik Ranked • Belum disambungkan ke data sebenar",
   },
   {
     title: "Top Pick Rate (DEMO DATA)",
@@ -87,7 +87,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Menu Navigasi Mobile (HP / Tablet Kecil) */}
+      {/* Menu Navigasi Mudah Alih (Telefon / Tablet Kecil) */}
       {mobileMenuOpen && (
         <nav
           aria-label="Navigasi mudah alih"
@@ -118,7 +118,7 @@ export default function HomePage() {
         </nav>
       )}
 
-      {/* Badan Utama: Sidebar Desktop + Konten */}
+      {/* Badan Utama: Sidebar Desktop + Kandungan */}
       <div className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 flex gap-6">
         {/* Sidebar Desktop */}
         <aside className="hidden lg:block w-64 shrink-0">
@@ -151,7 +151,7 @@ export default function HomePage() {
           </div>
         </aside>
 
-        {/* Ruang Konten Utama */}
+        {/* Ruang Kandungan Utama */}
         <main className="flex-1 min-w-0 space-y-6">
           {/* Hero Banner */}
           <section className="rounded-2xl border border-purple-700/50 bg-gradient-to-br from-purple-950/90 via-neutral-950 to-black p-6 sm:p-8">
@@ -168,8 +168,9 @@ export default function HomePage() {
               Platform analisis Mobile Legends: Bang Bang dalam Bahasa Melayu
               untuk pemain Ranked, Mythical Glory/Immortal, serta peminat
               kejohanan MY, PH, ID, MPL, dan pentas antarabangsa. Semua angka
-              awal di halaman ini adalah <strong className="text-amber-300">DEMO DATA</strong>{" "}
-              sementara sambungan data sebenar dibina pada fasa seterusnya.
+              awal di halaman ini adalah{" "}
+              <strong className="text-amber-300">DEMO DATA</strong> sementara
+              sambungan data sebenar dibina pada fasa seterusnya.
             </p>
           </section>
 
@@ -205,9 +206,10 @@ export default function HomePage() {
               </span>
             </div>
             <p className="text-sm text-neutral-300 leading-relaxed">
-              Struktur navigasi untuk <strong className="text-white">{currentNav.label}</strong>{" "}
-              sudah sedia diuji pada paparan telefon, tablet, dan skrin lebar.
-              Kita akan mengisi data, carta, dan logik khusus bagi setiap modul
+              Struktur navigasi untuk{" "}
+              <strong className="text-white">{currentNav.label}</strong> sudah
+              sedia diuji pada paparan telefon, tablet, dan skrin lebar. Kita
+              akan mengisi data, carta, dan logik khusus bagi setiap modul
               mengikut fasa projek.
             </p>
           </section>
