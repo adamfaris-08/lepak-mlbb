@@ -16,73 +16,91 @@ const NAV_ITEMS: NavItem[] = [
     label: "Dashboard Meta",
     badge: "DEMO",
     focus: "Ringkasan Win Rate, Pick Rate, dan Ban Rate semasa.",
-    sampleNote: "Paparan utama untuk memantau arah aliran meta sebelum masuk Ranked atau scrim.",
+    sampleNote:
+      "Paparan utama untuk memantau arah aliran meta sebelum masuk Ranked atau scrim.",
   },
   {
     id: "heroes",
     label: "Hero Database",
     focus: "Statistik hero mengikut lane, role, dan tahap rank.",
-    sampleNote: "Sesuai untuk semak prestasi hero EXP, Gold, Mid, Roam, dan Jungler.",
+    sampleNote:
+      "Sesuai untuk semak prestasi hero EXP, Gold, Mid, Roam, dan Jungler.",
   },
   {
     id: "regions",
     label: "MY vs PH vs ID",
-    focus: "Perbandingan gaya permainan dan prioriti hero antara Malaysia, Filipina, dan Indonesia.",
-    sampleNote: "Lihat perbezaan tempo draft dan pemilihan hero mengikut region.",
+    focus:
+      "Perbandingan gaya permainan dan prioriti hero antara Malaysia, Filipina, dan Indonesia.",
+    sampleNote:
+      "Lihat perbezaan tempo draft dan pemilihan hero mengikut region.",
   },
   {
     id: "draft",
     label: "Draft Assistant",
     focus: "Idea Ban, Pick prioriti, dan Counter pick dalam fasa Draft.",
-    sampleNote: "Membantu merancang komposisi pasukan mengikut situasi musuh.",
+    sampleNote:
+      "Membantu merancang komposisi pasukan mengikut situasi musuh.",
   },
   {
     id: "synergy",
     label: "Team Combination",
-    focus: "Gabungan hero untuk initiator, pick-off, poke, dan teamfight lewat permainan.",
-    sampleNote: "Menilai keserasian skill set dan peranan setiap lane dalam satu pasukan.",
+    focus:
+      "Gabungan hero untuk initiator, pick-off, poke, dan teamfight lewat permainan.",
+    sampleNote:
+      "Menilai keserasian skill set dan peranan setiap lane dalam satu pasukan.",
   },
   {
     id: "builds",
     label: "Build & Equipment",
-    focus: "Cadangan item teras, sepatu, dan emblem mengikut situasi match.",
-    sampleNote: "Laraskan item mengikut damage musuh sama ada physical atau magic.",
+    focus:
+      "Cadangan item teras, sepatu, dan emblem mengikut situasi match.",
+    sampleNote:
+      "Laraskan item mengikut damage musuh sama ada physical atau magic.",
   },
   {
     id: "patches",
     label: "Patch Notes",
     focus: "Kesan Buff, Nerf, dan adjust sistem terkini terhadap meta.",
-    sampleNote: "Fahami perubahan patch supaya tidak tertinggal hero yang naik atau turun kuasa.",
+    sampleNote:
+      "Fahami perubahan patch supaya tidak tertinggal hero yang naik atau turun kuasa.",
   },
   {
     id: "tournaments",
     label: "Tournament Center",
     focus: "Liputan statistik kejohanan tempatan dan antarabangsa.",
-    sampleNote: "Rujukan corak draft pasukan profesional dalam siri kejohanan utama.",
+    sampleNote:
+      "Rujukan corak draft pasukan profesional dalam siri kejohanan utama.",
   },
   {
     id: "m8-wildcard",
     label: "M8 Wild Card",
-    focus: "Fokus perlawanan, pasukan peserta, dan meta pusingan Wild Card M8.",
-    sampleNote: "Ruang khusus menjejak prestasi dan persaingan peringkat Wild Card.",
+    focus:
+      "Fokus perlawanan, pasukan peserta, dan meta pusingan Wild Card M8.",
+    sampleNote:
+      "Ruang khusus menjejak prestasi dan persaingan peringkat Wild Card.",
   },
   {
     id: "meta-compare",
     label: "Kejohanan vs Ranked",
-    focus: "Perbezaan meta antara perlawanan kompetitif dan Ranked biasa.",
-    sampleNote: "Bandingkan hero yang laku di kejohanan berbanding hero yang mudah menang di Ranked.",
+    focus:
+      "Perbezaan meta antara perlawanan kompetitif dan Ranked biasa.",
+    sampleNote:
+      "Bandingkan hero yang laku di kejohanan berbanding hero yang mudah menang di Ranked.",
   },
   {
     id: "history",
     label: "Meta History",
     focus: "Arkib perubahan meta mengikut musim dan patch terdahulu.",
-    sampleNote: "Menelusuri evolusi strategi dan hero dominan dari satu fasa ke fasa lain.",
+    sampleNote:
+      "Menelusuri evolusi strategi dan hero dominan dari satu fasa ke fasa lain.",
   },
   {
     id: "community",
     label: "Community",
-    focus: "Perbincangan strategi, perkongsian line-up, dan komuniti LEPAK MLBB.",
-    sampleNote: "Ruang santai komuniti untuk bertukar pandangan meta secara berhemah.",
+    focus:
+      "Perbincangan strategi, perkongsian line-up, dan komuniti LEPAK MLBB.",
+    sampleNote:
+      "Ruang santai komuniti untuk bertukar pandangan meta secara berhemah.",
   },
 ];
 
@@ -109,8 +127,29 @@ const DEMO_HIGHLIGHTS = [
   },
 ];
 
+const DRAFT_DEMO_IDEAS = [
+  {
+    step: "1. Ban Prioriti (DEMO DATA)",
+    title: "Kunci Hero Gangguan Awal & Tempo Tinggi",
+    detail:
+      "Fokus Ban kepada hero yang boleh mengucar-ngacirkan Gold Lane, objektif Turtle, atau tempo rotasi awal musuh.",
+  },
+  {
+    step: "2. First Pick / Core Setup (DEMO DATA)",
+    title: "Ambil Role Fleksibel atau Penentu Objektif",
+    detail:
+      "Utamakan hero yang sukar di-counter terus atau membantu kawalan objektif awal tanpa mendedahkan keseluruhan komposisi pasukan.",
+  },
+  {
+    step: "3. Counter & Teamfight (DEMO DATA)",
+    title: "Imbangkan Sustain, Crowd Control & Damage",
+    detail:
+      "Pastikan ada hero pembuka war (initiator), pertahanan barisan belakang, serta damage yang mencukupi untuk fasa mid hingga late game.",
+  },
+];
+
 export default function HomePage() {
-  const [activeSection, setActiveSection] = useState<string>("dashboard");
+  const [activeSection, setActiveSection] = useState<string>("draft");
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
 
   const currentNav =
@@ -275,6 +314,48 @@ export default function HomePage() {
               sedia diuji pada paparan telefon, tablet, dan skrin lebar.
             </p>
           </section>
+
+          {/* Kerangka Awal Khusus Apabila Draft Assistant Dipilih */}
+          {activeSection === "draft" && (
+            <section
+              aria-label="Kerangka Draft Assistant"
+              className="rounded-2xl border border-purple-700/50 bg-neutral-900/75 p-6 space-y-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-lg font-bold text-amber-400">
+                    Kerangka Draft Assistant (DEMO DATA)
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-300 mt-1">
+                    Rangka awal susunan fasa *Draft* sebelum senarai hero,
+                    *counter*, dan *synergy* sebenar dimasukkan.
+                  </p>
+                </div>
+                <span className="text-xs font-semibold px-2.5 py-1 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/40">
+                  DEMO DATA
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                {DRAFT_DEMO_IDEAS.map((item) => (
+                  <div
+                    key={item.step}
+                    className="rounded-xl border border-purple-800/60 bg-black/50 p-4 space-y-2"
+                  >
+                    <p className="text-xs font-semibold text-amber-300">
+                      {item.step}
+                    </p>
+                    <h4 className="text-sm font-bold text-white">
+                      {item.title}
+                    </h4>
+                    <p className="text-xs text-neutral-300 leading-relaxed">
+                      {item.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </main>
       </div>
     </div>
