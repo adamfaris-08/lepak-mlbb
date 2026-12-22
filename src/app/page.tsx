@@ -6,21 +6,84 @@ interface NavItem {
   id: string;
   label: string;
   badge?: string;
+  focus: string;
+  sampleNote: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { id: "dashboard", label: "Dashboard Meta", badge: "DEMO" },
-  { id: "heroes", label: "Hero Database" },
-  { id: "regions", label: "MY vs PH vs ID" },
-  { id: "draft", label: "Draft Assistant" },
-  { id: "synergy", label: "Team Combination" },
-  { id: "builds", label: "Build & Equipment" },
-  { id: "patches", label: "Patch Notes" },
-  { id: "tournaments", label: "Tournament Center" },
-  { id: "m8-wildcard", label: "M8 Wild Card" },
-  { id: "meta-compare", label: "Kejohanan vs Ranked" },
-  { id: "history", label: "Meta History" },
-  { id: "community", label: "Community" },
+  {
+    id: "dashboard",
+    label: "Dashboard Meta",
+    badge: "DEMO",
+    focus: "Ringkasan Win Rate, Pick Rate, dan Ban Rate semasa.",
+    sampleNote: "Paparan utama untuk memantau arah aliran meta sebelum masuk Ranked atau scrim.",
+  },
+  {
+    id: "heroes",
+    label: "Hero Database",
+    focus: "Statistik hero mengikut lane, role, dan tahap rank.",
+    sampleNote: "Sesuai untuk semak prestasi hero EXP, Gold, Mid, Roam, dan Jungler.",
+  },
+  {
+    id: "regions",
+    label: "MY vs PH vs ID",
+    focus: "Perbandingan gaya permainan dan prioriti hero antara Malaysia, Filipina, dan Indonesia.",
+    sampleNote: "Lihat perbezaan tempo draft dan pemilihan hero mengikut region.",
+  },
+  {
+    id: "draft",
+    label: "Draft Assistant",
+    focus: "Idea Ban, Pick prioriti, dan Counter pick dalam fasa Draft.",
+    sampleNote: "Membantu merancang komposisi pasukan mengikut situasi musuh.",
+  },
+  {
+    id: "synergy",
+    label: "Team Combination",
+    focus: "Gabungan hero untuk initiator, pick-off, poke, dan teamfight lewat permainan.",
+    sampleNote: "Menilai keserasian skill set dan peranan setiap lane dalam satu pasukan.",
+  },
+  {
+    id: "builds",
+    label: "Build & Equipment",
+    focus: "Cadangan item teras, sepatu, dan emblem mengikut situasi match.",
+    sampleNote: "Laraskan item mengikut damage musuh sama ada physical atau magic.",
+  },
+  {
+    id: "patches",
+    label: "Patch Notes",
+    focus: "Kesan Buff, Nerf, dan adjust sistem terkini terhadap meta.",
+    sampleNote: "Fahami perubahan patch supaya tidak tertinggal hero yang naik atau turun kuasa.",
+  },
+  {
+    id: "tournaments",
+    label: "Tournament Center",
+    focus: "Liputan statistik kejohanan tempatan dan antarabangsa.",
+    sampleNote: "Rujukan corak draft pasukan profesional dalam siri kejohanan utama.",
+  },
+  {
+    id: "m8-wildcard",
+    label: "M8 Wild Card",
+    focus: "Fokus perlawanan, pasukan peserta, dan meta pusingan Wild Card M8.",
+    sampleNote: "Ruang khusus menjejak prestasi dan persaingan peringkat Wild Card.",
+  },
+  {
+    id: "meta-compare",
+    label: "Kejohanan vs Ranked",
+    focus: "Perbezaan meta antara perlawanan kompetitif dan Ranked biasa.",
+    sampleNote: "Bandingkan hero yang laku di kejohanan berbanding hero yang mudah menang di Ranked.",
+  },
+  {
+    id: "history",
+    label: "Meta History",
+    focus: "Arkib perubahan meta mengikut musim dan patch terdahulu.",
+    sampleNote: "Menelusuri evolusi strategi dan hero dominan dari satu fasa ke fasa lain.",
+  },
+  {
+    id: "community",
+    label: "Community",
+    focus: "Perbincangan strategi, perkongsian line-up, dan komuniti LEPAK MLBB.",
+    sampleNote: "Ruang santai komuniti untuk bertukar pandangan meta secara berhemah.",
+  },
 ];
 
 const DEMO_HIGHLIGHTS = [
@@ -196,8 +259,8 @@ export default function HomePage() {
           </section>
 
           {/* Kotak Modul Aktif */}
-          <section className="rounded-2xl border border-amber-500/30 bg-neutral-900/60 p-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <section className="rounded-2xl border border-amber-500/30 bg-neutral-900/60 p-6 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-lg sm:text-xl font-bold text-amber-300">
                 Modul Dipilih: {currentNav.label}
               </h2>
@@ -205,12 +268,11 @@ export default function HomePage() {
                 DEMO DATA — Dalam Pembangunan Berfasa
               </span>
             </div>
+            <p className="text-sm font-medium text-white">{currentNav.focus}</p>
             <p className="text-sm text-neutral-300 leading-relaxed">
-              Struktur navigasi untuk{" "}
+              {currentNav.sampleNote} Struktur navigasi untuk{" "}
               <strong className="text-white">{currentNav.label}</strong> sudah
-              sedia diuji pada paparan telefon, tablet, dan skrin lebar. Kita
-              akan mengisi data, carta, dan logik khusus bagi setiap modul
-              mengikut fasa projek.
+              sedia diuji pada paparan telefon, tablet, dan skrin lebar.
             </p>
           </section>
         </main>
